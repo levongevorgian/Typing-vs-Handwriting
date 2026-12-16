@@ -62,11 +62,8 @@ rank=stats.mannwhitneyu(a,b,alternative='two-sided',method='asymptotic')
 lev=stats.levene(a,b,center='median')
 csv('distribution_checks',[dict(method='Mann-Whitney (tie-corrected asymptotic)',statistic=rank.statistic,p=rank.pvalue),dict(method='Brown-Forsythe variance check',statistic=lev.statistic,p=lev.pvalue)]+[dict(method='Shapiro-Wilk '+l,statistic=stats.shapiro(x).statistic,p=stats.shapiro(x).pvalue) for x,l in zip([a,b],L)])
 def ols(X,y,names):
- X=np.asarray(X,float);y=np.asarray(y,float);beta=np.linalg.lstsq(X,y,rcond=None)[0];res=y-X@beta;df=len(y)-X.shape[1];sse=res@res;v=np.linalg.inv(X.T@X);se=np.sqrt(np.diag(v)*sse/df);h=np.einsum('ij,jk,ik->i',X,v,X);rob=v@(X.T@np.diag(res**2/(1-h)**2)@X)@v
- out=pd.DataFrame(dict(term=names,estimate=beta,se=se,t=beta/se,p=2*stats.t.sf(abs(beta/se),df),lower=beta-stats.t.ppf(.975,df)*se,upper=beta+stats.t.ppf(.975,df)*se,HC3_se=np.sqrt(np.diag(rob))))
- out['HC3_lower']=beta-stats.norm.ppf(.975)*out.HC3_se
- out['HC3_upper']=beta+stats.norm.ppf(.975)*out.HC3_se
- out['HC3_p_normal']=2*stats.norm.sf(abs(beta/out.HC3_se))
+ X=np.asarray(X,float);y=np.asarray(y,float);beta=np.linalg.lstsq(X,y,rcond=None)[0];res=y-X@beta;df=len(y)-X.shape[1];sse=res@res;v=np.linalg.inv(X.T@X);se=np.sqrt(np.diag(v)*sse/df);h=np.einsum('ij,jk,ik->i',X,v,X)
+ out=pd.DataFrame(dict(term=names,estimate=beta,se=se,t=beta/se,p=2*stats.t.sf(abs(beta/se),df),lower=beta-stats.t.ppf(.975,df)*se,upper=beta+stats.t.ppf(.975,df)*se))
  return dict(X=X,beta=beta,res=res,df=df,sse=sse,h=h,cov=v*sse/df,table=out,r2=1-sse/np.sum((y-y.mean())**2))
 y=d.overall.to_numpy();talk=pd.get_dummies(d.talk,drop_first=True,dtype=float);X=np.column_stack([np.ones(len(d)),d.typing,talk]);names=['Intercept','Typing']+list(talk.columns)
 m=ols(X,y,names);simple=ols(np.column_stack([np.ones(len(d)),d.typing]),y,['Intercept','Typing'])
@@ -133,8 +130,8 @@ for i,g in enumerate(G):
 ax.set(xticks=range(5),xticklabels=counts.index,ylabel='Mean overall score; 95% CI');ax.legend();save('07_lecture_means','Mean Overall Scores by Lecture and Note-Taking Method','Small subgroups have wide intervals. These are descriptive means with marginal t intervals, not five independent confirmatory tests.')
 fig,ax=plt.subplots(figsize=(8,3.5))
 adj=m['table'].iloc[1]
-for i,(name,est,lo,hi) in enumerate([('Unadjusted Welch',primary['estimate'],primary['lower'],primary['upper']),('Adjusted for lecture',adj.estimate,adj.HC3_lower,adj.HC3_upper)]):ax.errorbar(est,i,xerr=[[est-lo],[hi-est]],fmt='o',capsize=5,color=C[i])
-ax.set(yticks=[0,1],yticklabels=['Unadjusted Welch','Adjusted for lecture'],xlabel='Typing minus handwriting (points), 95% CI');ax.axvline(0,color='gray',ls='--');save('08_adjusted_comparison','Unadjusted and Lecture-Adjusted Mean Differences','Adjusted result uses an additive model with lecture indicators and a common typing effect; its approximate 95% interval uses HC3 standard errors and a normal critical value.')
+for i,(name,est,lo,hi) in enumerate([('Unadjusted Welch',primary['estimate'],primary['lower'],primary['upper']),('Adjusted for lecture',adj.estimate,adj.lower,adj.upper)]):ax.errorbar(est,i,xerr=[[est-lo],[hi-est]],fmt='o',capsize=5,color=C[i])
+ax.set(yticks=[0,1],yticklabels=['Unadjusted Welch','Adjusted for lecture'],xlabel='Typing minus handwriting (points), 95% CI');ax.axvline(0,color='gray',ls='--');save('08_adjusted_comparison','Unadjusted and Lecture-Adjusted Mean Differences','Adjusted result uses an additive model with lecture indicators and a common typing effect; the 95% interval uses the usual regression t distribution.')
 fig,axs=plt.subplots(1,3,figsize=(13,4));axs[0].scatter(y-m['res'],m['res'],alpha=.6);axs[0].axhline(0,color='gray');axs[0].set(xlabel='Fitted overall score',ylabel='Residual');stats.probplot(m['res'],plot=axs[1]);axs[1].set(title='Residual normal probability');axs[2].stem(range(len(d)),cook,markerfmt=' ');axs[2].axhline(4/len(d),ls='--',color=C[1]);axs[2].set(xlabel='Row index',ylabel="Cook's distance")
 save('09_regression_diagnostics','Lecture-Adjusted Regression Diagnostics','Residual shape, unequal spread and influential observations limit model accuracy. Dashed Cook threshold 4/n is a screening rule, not an exclusion rule.')
 fig,ax=plt.subplots(figsize=(8,4))

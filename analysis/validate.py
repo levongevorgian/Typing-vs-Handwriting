@@ -14,7 +14,7 @@ assert np.isclose(r['primary']['estimate'],1.9917396322333332)
 # A separate within-lecture centering calculation verifies the adjusted condition coefficient.
 g=(d.condition=='laptop').astype(float);gc=g-g.groupby(d.talk).transform('mean');yc=d.overall-d.groupby('talk').overall.transform('mean');coef=(gc@yc)/(gc@gc)
 assert np.isclose(coef,r['adjusted']['estimate'])
-assert np.allclose([r['adjusted']['HC3_lower'],r['adjusted']['HC3_upper']],[-3.427464900874738,6.7343341680386635])
+assert np.allclose([r['adjusted']['lower'], r['adjusted']['upper'], r['adjusted']['p']], [-3.372699513896081, 6.679568781060007, 0.5164325052223383])
 for z in r['tests']:
  assert z['lower']<z['estimate']<z['upper'] and ((z['lower']<=0<=z['upper'])==(z['p']>=.05))
 sec=r['tests'][1:];assert all(x['holm_p']>=x['p']-1e-12 for x in sec)
