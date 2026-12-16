@@ -15,7 +15,7 @@ Reference: IESM 324 Applied Statistics for Engineers, Ashot Abrahamyan, Fall 202
 | Categorical tests | Illustrative >=70 threshold, Wilson intervals, pooled z and Pearson chi-square |
 | Power and multiple tests | Scenario power and sample sizes; Holm adjustment for 3 secondary tests |
 | Correlation and simple regression | Pearson/Spearman; group-only OLS slope and interpretation |
-| Multiple regression | Condition and lecture predictors; classical and HC3 uncertainty; residual diagnostics |
+| Multiple regression | Condition and lecture predictors; confidence intervals and tests; residual diagnostics |
 | Factorial experiments | Fixed condition-by-lecture interaction nested F-test, exploratory |
 | Statistical quality control | Not appropriate: no meaningful process/time order |
 | Bayesian statistics | Not included: no prior/model framework needed for the chosen frequentist question |
