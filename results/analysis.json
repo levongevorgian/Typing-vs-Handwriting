@@ -101,8 +101,7 @@
       "df": 138.9722469178095,
       "p": 0.8997364414651561,
       "lower": -6.636737170001609,
-      "upper": 7.541913085681713,
-      "holm_p": 0.9898443606693276
+      "upper": 7.541913085681713
     },
     {
       "outcome": "conceptual",
@@ -112,8 +111,7 @@
       "df": 139.27250106699034,
       "p": 0.3158103920375069,
       "lower": -3.403519290929111,
-      "upper": 10.465301904182311,
-      "holm_p": 0.9474311761125207
+      "upper": 10.465301904182311
     },
     {
       "outcome": "gap",
@@ -123,8 +121,7 @@
       "df": 138.15482105395267,
       "p": 0.4949221803346638,
       "lower": -5.816246556033765,
-      "upper": 11.972853253606868,
-      "holm_p": 0.9898443606693276
+      "upper": 11.972853253606868
     }
   ],
   "intervals": [
@@ -191,7 +188,7 @@
     {
       "name": "04_mean_difference_intervals",
       "title": "Mean Differences and 95% Confidence Intervals",
-      "caption": "Intervals are individual 95% intervals, not simultaneous family intervals. Secondary p-values are Holm-adjusted separately."
+      "caption": "Intervals are individual 95% intervals. Secondary comparisons are exploratory."
     },
     {
       "name": "05_hypothesis_test",

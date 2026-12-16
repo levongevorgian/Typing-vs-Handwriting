@@ -7,7 +7,7 @@ All CSV values retain calculation precision. The PDF rounds for readability. Thi
 | data_audit.json | Counts, missingness, rows removed, SHA-256 |
 | descriptive_statistics.csv | n, mean, median, SD, variance, SE, min/max, quartiles, IQR, skew and flags |
 | lecture_counts.csv | Group sizes within each recorded talk |
-| welch_tests.csv | Main and secondary differences, SE, t, df, raw p, CI; Holm p for 3 secondary tests |
+| welch_tests.csv | Main and secondary differences, SE, t, df, p and CI |
 | normal_model_intervals.csv | Per-group mean and SD CIs, prediction and normal tolerance intervals |
 | distribution_checks.csv | Shapiro–Wilk, Brown–Forsythe and Mann–Whitney checks |
 | simple_regression.csv | Group-only OLS coefficients; standard errors and t intervals |
