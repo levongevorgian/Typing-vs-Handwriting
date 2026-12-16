@@ -18,7 +18,7 @@ Identical bins and axes; the last bin includes 100.
 
 [PNG](03_normal_probability.png)
 
-Tail departures and bounded scores matter especially for individual prediction, variance and tolerance intervals.
+Look for departures from the straight reference line, especially in the tails.
 
 ## Mean Differences and 95% Confidence Intervals
 
@@ -54,28 +54,16 @@ Adjusted result uses an additive model with lecture indicators and a common typi
 
 [PNG](09_regression_diagnostics.png)
 
-Residual shape, unequal spread and influential observations limit model accuracy. Dashed Cook threshold 4/n is a screening rule, not an exclusion rule.
+Residual-versus-fitted and normal probability plots show residual spread and shape.
 
 ## Association Between Factual and Conceptual Scores
 
 [PNG](10_factual_conceptual.png)
 
-Each point is one participant. Correlation is exploratory and does not demonstrate causation; overall is not correlated with its own components.
+Each point pairs one participant’s factual and conceptual scores.
 
 ## Proportions of Participants Scoring at Least 70
 
 [PNG](11_illustrative_threshold.png)
 
-70 is an exploratory threshold, not an official pass mark. Error bars are Wilson 95% confidence intervals.
-
-## Statistical Power by Assumed Mean Difference
-
-[PNG](12_power_planning.png)
-
-Normal planning approximation at two-sided alpha .05, with common SD estimated from this sample. This is scenario analysis, not evidence for the null.
-
-## Confidence, Prediction and Tolerance Intervals
-
-[PNG](13_interval_purposes.png)
-
-Mean CIs and prediction intervals are 95%; tolerance intervals have 90% population content and 95% confidence under normality. Values beyond 100 expose the normal model limitation; they are not clipped.
+The 70-point cutoff is illustrative.
