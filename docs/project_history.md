@@ -4,4 +4,4 @@ This consolidated project builds on the existing Desktop folder `Typing vs Handw
 
 The main estimate, Welch interval/test, within-person question-type contrast and lecture-adjusted coefficient reproduce the previous results. The adjusted figure uses the usual OLS t interval for the typing coefficient.
 
-New material includes explicit data provenance and checks, one organized visualizations directory, full-precision statistical tables, multiple-testing handling, model diagnostics, the interaction check, exploratory correlation and rank checks, categorical examples, power scenarios, interval comparisons, a detailed report and reproducibility documentation.
+New material includes explicit data provenance and checks, one organized visualizations directory, full-precision statistical tables, model diagnostics, the interaction check, exploratory correlation and rank checks, categorical examples, power scenarios, interval comparisons, a detailed report and reproducibility documentation.

@@ -13,7 +13,7 @@ Reference: IESM 324 Applied Statistics for Engineers, Ashot Abrahamyan, Fall 202
 | Hypothesis tests | Main two-sided Welch test; hypothesis-test illustration |
 | Distribution-free methods | Tie-corrected Mann-Whitney sensitivity check; Spearman association |
 | Categorical tests | Illustrative >=70 threshold, Wilson intervals, pooled z and Pearson chi-square |
-| Power and multiple tests | Scenario power and sample sizes; Holm adjustment for 3 secondary tests |
+| Power | Scenario power and sample sizes |
 | Correlation and simple regression | Pearson/Spearman; group-only OLS slope and interpretation |
 | Multiple regression | Condition and lecture predictors; confidence intervals and tests; residual diagnostics |
 | Factorial experiments | Fixed condition-by-lecture interaction nested F-test, exploratory |
