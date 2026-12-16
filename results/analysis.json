@@ -17,11 +17,7 @@
     "t": 0.6505531651232292,
     "p": 0.5164325052223383,
     "lower": -3.372699513896081,
-    "upper": 6.679568781060007,
-    "HC3_se": 2.5923433157620184,
-    "HC3_lower": -3.427464900874738,
-    "HC3_upper": 6.7343341680386635,
-    "HC3_p_normal": 0.5235943195609685
+    "upper": 6.679568781060007
   },
   "r_squared": 0.18070616776489523,
   "interaction_p": 0.07191382383790895,
@@ -215,7 +211,7 @@
     {
       "name": "08_adjusted_comparison",
       "title": "Unadjusted and Lecture-Adjusted Mean Differences",
-      "caption": "Adjusted result uses an additive model with lecture indicators and a common typing effect; its approximate 95% interval uses HC3 standard errors and a normal critical value."
+      "caption": "Adjusted result uses an additive model with lecture indicators and a common typing effect; the 95% interval uses the usual regression t distribution."
     },
     {
       "name": "09_regression_diagnostics",

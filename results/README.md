@@ -10,8 +10,8 @@ All CSV values retain calculation precision. The PDF rounds for readability. Thi
 | welch_tests.csv | Main and secondary differences, SE, t, df, raw p, CI; Holm p for 3 secondary tests |
 | normal_model_intervals.csv | Per-group mean and SD CIs, prediction and normal tolerance intervals |
 | distribution_checks.csv | Shapiro–Wilk, Brown–Forsythe and Mann–Whitney checks |
-| simple_regression.csv | Group-only OLS coefficients; classical and HC3 uncertainty |
-| lecture_regression.csv | Lecture-adjusted coefficients; classical and HC3 uncertainty |
+| simple_regression.csv | Group-only OLS coefficients; standard errors and t intervals |
+| lecture_regression.csv | Lecture-adjusted coefficients; standard errors and t intervals |
 | model_comparisons.csv | Partial condition F and condition-by-lecture interaction F |
 | regression_diagnostics.csv | Fitted values, residuals, leverage, studentized residuals, Cook distances |
 | correlations.csv | Overall and group-specific Pearson/Fisher CI and Spearman results |
@@ -21,4 +21,4 @@ All CSV values retain calculation precision. The PDF rounds for readability. Thi
 | analysis.json | Combined results, diagnostics, chart captions and dependency versions |
 | report_content.json | Structured explanatory report content |
 
-`lower` and `upper` in regression tables are classical t intervals. `HC3_lower`, `HC3_upper` and `HC3_p_normal` use robust HC3 SEs with an asymptotic normal reference. The adjusted summary uses the latter. SD and tolerance intervals depend strongly on the normal model; see the report before interpreting them.
+`lower` and `upper` in regression tables are classical t intervals. SD and tolerance intervals depend strongly on the normal model; see the report before interpreting them.
