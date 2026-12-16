@@ -48,7 +48,7 @@ Small subgroups have wide intervals. These are descriptive means with marginal t
 
 [PNG](08_adjusted_comparison.png)
 
-Adjusted result uses an additive model with lecture indicators and a common typing effect; its approximate 95% interval uses HC3 standard errors and a normal critical value.
+Adjusted result uses an additive model with lecture indicators and a common typing effect; the 95% interval uses the usual regression t distribution.
 
 ## Lecture-Adjusted Regression Diagnostics
 
