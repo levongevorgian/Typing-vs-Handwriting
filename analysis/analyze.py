@@ -22,7 +22,7 @@ plt.rcParams.update({'font.size':11,'axes.spines.top':False,'axes.spines.right':
 figures=[]
 def save(name,title,caption):
  fig=plt.gcf();fig.suptitle(title,fontsize=15,fontweight='bold');fig.tight_layout(rect=(0,0,1,.94))
- for ext in ['png','svg']:fig.savefig(P/'visualizations'/f'{name}.{ext}',dpi=190)
+ fig.savefig(P/'visualizations'/f'{name}.png', dpi=190)
  plt.close(fig);figures.append(dict(name=name,title=title,caption=caption))
 def csv(name,rows):pd.DataFrame(rows).to_csv(P/'results'/f'{name}.csv',index=False)
 def welch(a,b):
