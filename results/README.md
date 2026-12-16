@@ -1,24 +1,17 @@
-# Numerical outputs
+# Analysis outputs
 
-All CSV values retain calculation precision. The PDF rounds for readability. This folder is rebuilt by `analysis/analyze.py` (except report_content.json, written by the report builder).
+These files retain the full calculation precision. Run the analysis script to regenerate them from the bundled dataset.
 
-| File | Purpose |
-|---|---|
-| data_audit.json | Counts, missingness, rows removed, SHA-256 |
-| descriptive_statistics.csv | n, mean, median, SD, variance, SE, min/max, quartiles, IQR, skew and flags |
-| lecture_counts.csv | Group sizes within each recorded talk |
-| welch_tests.csv | Main and secondary differences, SE, t, df, p and CI |
-| normal_model_intervals.csv | Per-group mean and SD CIs, prediction and normal tolerance intervals |
-| distribution_checks.csv | Shapiro–Wilk, Brown–Forsythe and Mann–Whitney checks |
-| simple_regression.csv | Group-only OLS coefficients; standard errors and t intervals |
-| lecture_regression.csv | Lecture-adjusted coefficients; standard errors and t intervals |
-| model_comparisons.csv | Partial condition F and condition-by-lecture interaction F |
-| regression_diagnostics.csv | Fitted values, residuals, leverage, studentized residuals, Cook distances |
-| correlations.csv | Overall and group-specific Pearson/Fisher CI and Spearman results |
-| illustrative_proportions.csv | >=70 proportions and Wilson CIs |
-| categorical_test.csv | Pooled z and equivalent Pearson chi-square (no continuity correction) |
-| power_planning.csv | Assumed effects, approximate current-design power and balanced future n |
-| analysis.json | Combined results, diagnostics, chart captions and dependency versions |
-| report_content.json | Structured explanatory report content |
-
-`lower` and `upper` in regression tables are classical t intervals. SD and tolerance intervals depend strongly on the normal model; see the report before interpreting them.
+| File | Contents |
+| --- | --- |
+| analysis.json | Main results, figure descriptions, data audit, and package versions |
+| data_audit.json | Data-quality checks and input fingerprint |
+| descriptive_statistics.csv | Group counts, means, medians, quartiles, and spread |
+| welch_tests.csv | Overall and exploratory unequal-variance two-sample comparisons |
+| simple_regression.csv | Least-squares coefficients with note-taking method as the predictor |
+| lecture_regression.csv | Least-squares coefficients with method and lecture indicators |
+| regression_diagnostics.csv | Fitted values and residuals |
+| lecture_counts.csv | Participant counts by lecture and note-taking method |
+| illustrative_proportions.csv | Counts and proportions for the illustrative 70-point threshold |
+| categorical_test.csv | Pearson chi-square test for the illustrative threshold |
+| report_content.json | Structured content for the supplementary walkthrough |
