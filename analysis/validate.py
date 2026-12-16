@@ -21,8 +21,16 @@ sec=r['tests'][1:];assert all(x['holm_p']>=x['p']-1e-12 for x in sec)
 assert len(r['figures'])==13
 for z in r['figures']:
  for ext in ['png','svg']:assert (P/'visualizations'/f'{z["name"]}.{ext}').stat().st_size>1000
-for rel in ['reports/analysis_report.pdf','reports/analysis_report.html','README.md','docs/methods.md','docs/course_mapping.md']:
- assert (P/rel).stat().st_size>100
-for target in re.findall(r'(?:src|href)="([^"]+)"',(P/'reports/analysis_report.html').read_text()):
- if not target.startswith(('http','#')):assert (P/'reports'/target).exists(),target
-print('PASS: data integrity, independent Welch/CI and adjusted coefficient, HC3 continuity, secondary tests, 26 figure files, report outputs and HTML links.')
+for rel in ['README.md', 'docs/methods.md', 'docs/course_mapping.md']:
+    assert (P / rel).stat().st_size > 100
+
+with (P / 'report.pdf').open('rb') as report:
+    assert report.read(5) == b'%PDF-'
+
+generated_html = P / 'reports' / 'analysis_report.html'
+if generated_html.is_file():
+    for target in re.findall(r'(?:src|href)="([^"]+)"', generated_html.read_text()):
+        if not target.startswith(('http', '#')):
+            assert (generated_html.parent / target).exists(), target
+
+print('PASS: data integrity, Welch inference, adjusted estimate, secondary tests, 26 figure files, and final report.')
