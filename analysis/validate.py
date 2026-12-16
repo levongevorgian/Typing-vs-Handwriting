@@ -17,7 +17,6 @@ assert np.isclose(coef,r['adjusted']['estimate'])
 assert np.allclose([r['adjusted']['lower'], r['adjusted']['upper'], r['adjusted']['p']], [-3.372699513896081, 6.679568781060007, 0.5164325052223383])
 for z in r['tests']:
  assert z['lower']<z['estimate']<z['upper'] and ((z['lower']<=0<=z['upper'])==(z['p']>=.05))
-sec=r['tests'][1:];assert all(x['holm_p']>=x['p']-1e-12 for x in sec)
 assert len(r['figures'])==13
 for z in r['figures']:
  assert (P / 'visualizations' / f'{z["name"]}.png').stat().st_size > 1000

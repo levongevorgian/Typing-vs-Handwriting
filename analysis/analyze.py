@@ -52,9 +52,6 @@ counts=pd.crosstab(d.talk,d.condition).reindex(columns=G);counts.to_csv(P/'resul
 tests=[]
 for outcome in ['overall','factual','conceptual','gap']:
  tests.append(dict(outcome=outcome,**welch(*(d.loc[d.condition==g,outcome] for g in G))))
-# Holm family is the three secondary tests, never the primary overall contrast.
-ps=np.array([x['p'] for x in tests[1:]]);order=np.argsort(ps);adjusted=np.empty(3);adjusted[order]=np.minimum(1,np.maximum.accumulate(ps[order]*np.arange(3,0,-1)))
-for x,p in zip(tests[1:],adjusted):x['holm_p']=p
 csv('welch_tests',tests)
 primary=tests[0];a,b=(d.loc[d.condition==g,'overall'].to_numpy() for g in G)
 sp=np.sqrt(((len(a)-1)*a.var(ddof=1)+(len(b)-1)*b.var(ddof=1))/(len(d)-2));hedges=(1-3/(4*(len(d)-2)-1))*primary['estimate']/sp
@@ -117,7 +114,7 @@ fig,ax=plt.subplots(figsize=(9,4))
 contrasts=[('Overall (primary)',tests[0]),('Factual (secondary)',tests[1]),('Conceptual (secondary)',tests[2]),('Question-type gap',tests[3])]
 for i,(label,r) in enumerate(contrasts):ax.errorbar(r['estimate'],i,xerr=[[r['estimate']-r['lower']],[r['upper']-r['estimate']]],fmt='o',capsize=4,color=C[0])
 ax.axvline(0,color='gray',ls='--');ax.set(yticks=range(4),yticklabels=[x[0] for x in contrasts],xlabel='Typing minus handwriting (points), marginal 95% CI');ax.invert_yaxis()
-save('04_mean_difference_intervals','Mean Differences and 95% Confidence Intervals','Intervals are individual 95% intervals, not simultaneous family intervals. Secondary p-values are Holm-adjusted separately.')
+save('04_mean_difference_intervals','Mean Differences and 95% Confidence Intervals','Intervals are individual 95% intervals. Secondary comparisons are exploratory.')
 fig,ax=plt.subplots(figsize=(9,4));xx=np.linspace(-4,4,500);ax.plot(xx,stats.t.pdf(xx,primary['df']),color=C[0]);tail=abs(primary['t']);ax.fill_between(xx,stats.t.pdf(xx,primary['df']),where=abs(xx)>=tail,color=C[1],alpha=.4);ax.axvline(primary['t'],color=C[0],ls='--');ax.set(xlabel='t statistic under equal population means',ylabel='Density')
 save('05_hypothesis_test','Welch Two-Sample t-Test for Overall Scores','Shading represents both tails at least as far from zero as the observed statistic. The p-value is not the probability that the null is true.')
 fig,ax=plt.subplots(figsize=(8,4))
