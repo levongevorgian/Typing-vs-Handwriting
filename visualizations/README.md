@@ -24,7 +24,7 @@ Tail departures and bounded scores matter especially for individual prediction, 
 
 [PNG](04_mean_difference_intervals.png)
 
-Intervals are individual 95% intervals, not simultaneous family intervals. Secondary p-values are Holm-adjusted separately.
+Intervals are individual 95% intervals. Secondary comparisons are exploratory.
 
 ## Welch Two-Sample t-Test for Overall Scores
 
