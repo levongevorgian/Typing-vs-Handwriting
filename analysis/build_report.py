@@ -87,7 +87,7 @@ page('11. Sources, files and reproducibility',[
 '<b>Dataset:</b> afex::laptop_urry, 142 rows and six columns. <link href="https://singmann.r-universe.dev/afex/doc/manual.html#laptop_urry" color="blue">Package data documentation</link>; <link href="https://singmann.r-universe.dev/afex/data/laptop_urry/csv" color="blue">CSV endpoint</link>; <link href="https://osf.io/tr868/" color="blue">authors\' OSF archive</link>. The local CSV was carried forward unchanged from the earlier project.',
 '<b>Label discrepancy:</b> The paper\'s abstract reverses the group counts. The Methods section, packaged data and detailed afex documentation support 68 laptop and 74 longhand. We retain those original condition labels rather than changing them to match the abstract.',
 '<b>Course reference:</b> IESM 324 Applied Statistics for Engineers, Ashot Abrahamyan, Fall 2026, August 2026 syllabus. The syllabus and lecture PDFs are consulted locally and are not redistributed in this project.',
-'<b>Project map:</b> data/ contains the original CSV and dictionary; analysis/ contains reproducible calculations and report generation; results/ contains numerical tables and the audit; visualizations/ contains 13 charts, each in PNG and SVG; reports/ contains this PDF and an HTML version; docs/ contains methods, course mapping and a visualization guide.',
+'<b>Project map:</b> data/ contains the original CSV and dictionary; analysis/ contains reproducible calculations and report generation; results/ contains numerical tables and the audit; visualizations/ contains 13 PNG charts; reports/ contains this PDF and an HTML version; docs/ contains methods, course mapping and a visualization guide.',
 '<b>Rebuild:</b> Install requirements.txt in a Python environment. Run python analysis/analyze.py, then python analysis/build_report.py. Run python analysis/validate.py for data, numerical and output checks. Saved dependency versions appear in results/analysis.json. The repository README is the entry point.',
 '<b>Provenance:</b> This report and the code were prepared with AI assistance and checked against the data and earlier results. The student group should understand the analysis, review the writing and follow its course disclosure requirements. The supplied paper remains linked rather than redistributed.'
 ])
@@ -115,7 +115,7 @@ for i,p in enumerate(pages):
   text=re.sub(r'<link href="([^"]+)" color="blue">',r'<a href="\1">',text).replace('</link>','</a>');parts.append('<p>'+text+'</p>')
  if p['table']:parts.append('<table>'+''.join('<tr>'+''.join(f'<td>{html.escape(str(x))}</td>' for x in row)+'</tr>' for row in p['table'])+'</table>')
  for name in p['figs']:
-  z=next(x for x in r['figures'] if x['name']==name);parts.append(f'<figure><img src="../visualizations/{name}.svg" alt="{html.escape(z["title"])}"><figcaption>{html.escape(z["caption"])}</figcaption></figure>')
+  z=next(x for x in r['figures'] if x['name']==name);parts.append(f'<figure><img src="../visualizations/{name}.png" alt="{html.escape(z["title"])}"><figcaption>{html.escape(z["caption"])}</figcaption></figure>')
  parts.append('</section>')
 parts.append('</main></html>');(P/'reports/analysis_report.html').write_text(''.join(parts));(P/'results/report_content.json').write_text(json.dumps(pages,indent=2))
 print('Report built:',len(pages),'sections')
