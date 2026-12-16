@@ -8,4 +8,4 @@ Package source and license: https://github.com/singmann/afex
 
 Study archive: https://osf.io/tr868/
 
-The paper and course documents are not redistributed. Original analysis code, charts and explanatory text were prepared for the course project with AI assistance. No repository-wide license is asserted over third-party content.
+The paper and course documents are not redistributed. Original analysis code, charts and explanatory text were prepared for the course project with AI assistance. The MIT license applies to the original project code and its associated software documentation. The third-party participant dataset and the submitted course report are outside its scope.

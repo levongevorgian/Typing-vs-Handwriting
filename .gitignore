@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+/reports/analysis_report.pdf
+/reports/analysis_report.html
