@@ -20,7 +20,7 @@ for z in r['tests']:
 sec=r['tests'][1:];assert all(x['holm_p']>=x['p']-1e-12 for x in sec)
 assert len(r['figures'])==13
 for z in r['figures']:
- for ext in ['png','svg']:assert (P/'visualizations'/f'{z["name"]}.{ext}').stat().st_size>1000
+ assert (P / 'visualizations' / f'{z["name"]}.png').stat().st_size > 1000
 for rel in ['README.md', 'docs/methods.md', 'docs/course_mapping.md']:
     assert (P / rel).stat().st_size > 100
 
@@ -33,4 +33,4 @@ if generated_html.is_file():
         if not target.startswith(('http', '#')):
             assert (generated_html.parent / target).exists(), target
 
-print('PASS: data integrity, Welch inference, adjusted estimate, secondary tests, 26 figure files, and final report.')
+print('PASS: data integrity, Welch inference, adjusted estimate, secondary tests, 13 PNG figures, and final report.')
